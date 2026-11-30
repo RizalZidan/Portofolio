@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rizal Zidan Syahjaya | Portfolio - Full Stack Web Developer & IT Specialist</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .dark .glass-nav {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center space-x-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-sky-500/20">
+            RZS
+          </div>
+          <div class="flex flex-col">
+            <span class="text-base font-bold tracking-tight leading-none">Rizal Zidan <span class="text-sky-500">Syahjaya</span></span>
+            <span class="text-[10px] text-slate-400 font-medium">Telkom University Surabaya</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+          <a href="#home" class="hover:text-sky-500 transition-colors">Beranda</a>
+          <a href="#about" class="hover:text-sky-500 transition-colors">Tentang</a>
+          <a href="#experience" class="hover:text-sky-500 transition-colors">Pengalaman</a>
+          <a href="#skills" class="hover:text-sky-500 transition-colors">Keahlian</a>
+          <a href="#projects" class="hover:text-sky-500 transition-colors">Gallery Project</a>
+          <a href="#contact" class="hover:text-sky-500 transition-colors">Kontak</a>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-500 transition">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+
+          <!-- Download CV Button -->
+          <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-sm shadow-md shadow-sky-500/25 transition duration-200">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Download CV (PDF)</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex md:hidden items-center space-x-2">
+          <button id="themeToggleMobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+          <button id="mobileMenuBtn" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-3 bg-white dark:bg-slate-900">
+      <a href="#home" class="block py-2 text-sm font-medium hover:text-sky-500">Beranda</a>
+      <a href="#about" class="block py-2 text-sm font-medium hover:text-sky-500">Tentang</a>
+      <a href="#experience" class="block py-2 text-sm font-medium hover:text-sky-500">Pengalaman</a>
+      <a href="#skills" class="block py-2 text-sm font-medium hover:text-sky-500">Keahlian</a>
+      <a href="#projects" class="block py-2 text-sm font-medium hover:text-sky-500">Gallery Project</a>
+      <a href="#contact" class="block py-2 text-sm font-medium hover:text-sky-500">Kontak</a>
+      <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="w-full flex items-center justify-center space-x-2 py-2.5 rounded-lg bg-sky-500 text-white font-medium text-sm">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span>Download CV (PDF)</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Telkom University Surabaya • GPA: 3.66 / 4.00</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Halo, Saya <span class="gradient-text">Rizal Zidan Syahjaya</span>
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300">
+            Full-Stack Web Developer &amp; <span class="text-sky-500">IT Specialist</span>
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            Lulusan S1 Teknologi Informasi Universitas Telkom Surabaya yang aktif dalam kepanitiaan dan pengembangan teknologi. Memiliki ketertarikan dan pengalaman kuat dalam Web Development, Internet of Things (IoT), Computer Vision (YOLOv8), Keamanan Jaringan, serta standardisasi proses operasional (SOP).
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <!-- Download CV Feature 1 -->
+            <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center space-x-2.5">
+              <i class="fa-solid fa-file-arrow-down text-lg"></i>
+              <span>Download CV Lengkap</span>
+            </a>
+            <a href="#projects" class="px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold transition flex items-center space-x-2">
+              <i class="fa-solid fa-grid-2 text-sky-500"></i>
+              <span>Lihat Gallery Project</span>
+            </a>
+            <a href="#contact" class="px-6 py-3.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold transition">
+              Hubungi Saya
+            </a>
+          </div>
+
+          <!-- Direct Contacts Quick Bar -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-3 text-sm text-slate-500 dark:text-slate-400">
+            <a href="https://wa.me/6283835380686" target="_blank" class="hover:text-emerald-500 transition flex items-center gap-1.5 font-medium">
+              <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i> +62 838-3538-0686
+            </a>
+            <a href="mailto:rizalzidan36@gmail.com" class="hover:text-sky-500 transition flex items-center gap-1.5 font-medium">
+              <i class="fa-solid fa-envelope text-sky-500 text-base"></i> rizalzidan36@gmail.com
+            </a>
+            <span class="flex items-center gap-1.5 font-medium text-slate-400">
+              <i class="fa-solid fa-location-dot text-rose-500 text-base"></i> Surabaya, Indonesia
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-80 sm:w-88 sm:h-96">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-sky-400 to-indigo-600 blur-2xl opacity-40 animate-pulse"></div>
+            <div class="relative w-full h-full rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-2xl">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                  <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                </div>
+                <span class="text-xs font-mono text-slate-400">curriculum-vitae.pdf</span>
+              </div>
+
+              <!-- Profile Avatar -->
+              <div class="my-auto text-center space-y-3">
+                <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white text-4xl shadow-lg shadow-sky-500/30">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg text-slate-800 dark:text-white">Rizal Zidan Syahjaya</h3>
+                  <p class="text-xs text-sky-500 font-semibold">S1 Teknologi Informasi (GPA: 3.66)</p>
+                  <p class="text-[11px] text-slate-400">Telkom University Surabaya</p>
+                </div>
+              </div>
+
+              <!-- Badges -->
+              <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-sky-500 text-sm">3.66 / 4.00</p>
+                  <p class="text-slate-500 text-[10px]">Indeks Prestasi Kumulatif</p>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-emerald-500 text-sm">3 Pengalaman</p>
+                  <p class="text-slate-500 text-[10px]">Kerja &amp; Magang Industri</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT & PENDIDIKAN SECTION ================= -->
+  <section id="about" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Profil &amp; Pendidikan</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Latar Belakang Akademik &amp; Kualifikasi</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <!-- Profil Naratif -->
+        <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <h3 class="text-xl font-bold">Ringkasan Profil</h3>
+          </div>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            Lulusan jurusan Teknologi Informasi Universitas Telkom Surabaya yang aktif dalam organisasi dan kegiatan pengembangan diri di bidang teknologi. Memiliki pengalaman dalam kepanitiaan dan program kerja himpunan mahasiswa yang mencakup perencanaan acara, koordinasi tim, dan pelaksanaan kegiatan skala kampus.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+            Memiliki ketertarikan kuat pada pengembangan teknologi, khususnya dalam bidang <strong>Internet of Things (IoT)</strong>, <strong>Keamanan Jaringan</strong>, dan <strong>Web Development</strong>. Terbiasa bekerja dalam tim lintas fungsi, menyusun strategi pelaksanaan proyek, dan menyelesaikan tugas dengan tenggat waktu yang ketat.
+          </p>
+        </div>
+
+        <!-- Riwayat Pendidikan & Organisasi -->
+        <div class="space-y-4">
+          <!-- S1 Telkom University -->
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-2 card-hover">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="font-bold text-base text-slate-800 dark:text-white">S1 Teknologi Informasi</h4>
+                <p class="text-sky-500 text-xs font-semibold">Telkom University Surabaya</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-950 text-sky-600">2022 – 2026</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              Indeks Prestasi Kumulatif (GPA): <strong>3.66 / 4.00</strong>
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
+              Aktif sebagai Waka Kunjungan Industri, Kadep HUMAS himpunan mahasiswa, serta anggota acara ITERATION dan ITCUP.
+            </p>
+          </div>
+
+          <!-- SMA Negeri 12 Surabaya -->
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-2 card-hover">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="font-bold text-base text-slate-800 dark:text-white">SMA Negeri 12 Surabaya</h4>
+                <p class="text-slate-500 text-xs font-semibold">MIPA / Sains</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Surabaya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENGALAMAN KERJA SECTION ================= -->
+  <section id="experience" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Pengalaman Kerja</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Jejak Karir &amp; Kontribusi Profesional</p>
+      </div>
+
+      <div class="space-y-6 max-w-4xl mx-auto">
+        <!-- 1. PT Terminal Petikemas Surabaya -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 card-hover shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-bold text-sky-500 uppercase tracking-wider">Magang Industri</span>
+              <h3 class="text-xl font-bold text-slate-800 dark:text-white">IT Support Intern</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">PT. TERMINAL PETIKEMAS SURABAYA</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400 self-start sm:self-center">
+              September 2025 – Februari 2026
+            </span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 list-disc list-inside leading-relaxed">
+            <li>Merancang aplikasi web <strong>Monitoring Operator RTG</strong> guna mendukung pemantauan aktivitas dan kinerja operasional secara terpusat.</li>
+            <li>Merancang dan mengintegrasikan sistem <strong>Computer Vision berbasis YOLOv8</strong> ke dalam platform web untuk mendeteksi penggunaan Alat Pelindung Diri (APD).</li>
+            <li>Melakukan pengujian sistem dan integrasi backend-frontend untuk memastikan akurasi deteksi keselamatan kerja di lingkungan operasional terminal.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Global Kopelindo Synergy (Kerja Kontrak) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 card-hover shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider">Kerja Kontrak</span>
+              <h3 class="text-xl font-bold text-slate-800 dark:text-white">Web Developer &amp; Process Consultant</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Global Kopelindo Synergy</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 self-start sm:self-center">
+              Juli 2026 – Januari 2027
+            </span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 list-disc list-inside leading-relaxed">
+            <li>Mengembangkan serta melakukan digitalisasi <strong>Company Profile Website</strong> perusahaan untuk memperkuat kehadiran digital dan aksesibilitas informasi bisnis.</li>
+            <li>Terlibat aktif dalam proyek penyusunan dan perancangan <strong>Standard Operating Procedure (SOP)</strong> untuk operasional di Terminal Teluk Lamong.</li>
+            <li>Berpartisipasi dalam <strong>Training Internal Audit ISO 19001 (2026)</strong> guna memperdalam pemahaman mengenai standar tata kelola dan audit sistem manajemen.</li>
+          </ul>
+        </div>
+
+        <!-- 3. Global Kopelindo Synergy (Freelance) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 card-hover shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-bold text-indigo-500 uppercase tracking-wider">Freelance Project</span>
+              <h3 class="text-xl font-bold text-slate-800 dark:text-white">Freelance Full Stack Web Developer</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Global Kopelindo Synergy</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 self-start sm:self-center">
+              Januari 2026 – Maret 2026
+            </span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 list-disc list-inside leading-relaxed">
+            <li>Membangun sistem <strong>Website Matrix Compliance</strong> sesuai kebutuhan klien untuk mempermudah pemetaan, pelacakan, dan evaluasi kepatuhan standar operasional.</li>
+            <li>Mengembangkan struktur database, logika backend, serta antarmuka pengguna yang responsif untuk meningkatkan efisiensi pengelolaan data kepatuhan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS SECTION ================= -->
+  <section id="skills" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Kemampuan Utama</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Keahlian Teknis &amp; Sertifikasi</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Pemrograman & Web -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-3 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h4 class="font-bold text-base">Web &amp; Pemrograman</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">JavaScript, PHP, C/C++, HTML, CSS, Tailwind, Laravel, Node.js, Express.js</p>
+        </div>
+
+        <!-- Database & Backend -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-3 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <h4 class="font-bold text-base">Database &amp; Cloud</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">MySQL, Firebase (Realtime Database &amp; Firestore), AWS Academy</p>
+        </div>
+
+        <!-- IoT & AI -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-3 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h4 class="font-bold text-base">IoT &amp; Computer Vision</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ESP32 / Arduino, Sensor Integration, YOLOv8 Deteksi APD, Otomasi</p>
+        </div>
+
+        <!-- Tools & SOP -->
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-3 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <h4 class="font-bold text-base">Tools &amp; Standarisasi</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">VS Code, Git, Figma, Canva, Draw.io, Audit Internal ISO 19001</p>
+        </div>
+      </div>
+
+      <!-- Training & Sertifikasi -->
+      <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/60">
+        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-award text-amber-500"></i>
+          <span>Training &amp; Sertifikasi Resmi</span>
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-sky-500"></i>
+            <span>Sertifikat AWS Academy</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-emerald-500"></i>
+            <span>Sertifikat ISO Training Audit ISO 19001 (2026)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-blue-500"></i>
+            <span>Sertifikat Magang Mandiri Terminal Petikemas Surabaya</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-indigo-500"></i>
+            <span>Sertifikat Workshop EXPLO - IT</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-purple-500"></i>
+            <span>Sertifikat Webinar Cyber Security</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-pink-500"></i>
+            <span>Sertifikat Webinar International Guest Lecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY PROJECT SECTION ================= -->
+  <section id="projects" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div class="space-y-3">
+          <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Gallery Project</h2>
+          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Koleksi Proyek Riil &amp; Portofolio</p>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl">
+            Proyek-proyek implementasi nyata dari pengalaman kerja di Terminal Petikemas Surabaya, Global Kopelindo Synergy, serta proyek sistem web &amp; SOP.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filterContainer">
+          <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-sm transition">Semua</button>
+          <button onclick="filterProjects('tps')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">PT TPS Proyek</button>
+          <button onclick="filterProjects('web')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Web &amp; Compliance</button>
+          <button onclick="filterProjects('sop')" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">SOP &amp; Process</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+        
+        <!-- Project 1: RTG Monitoring System (PT TPS) -->
+        <div class="project-card tps rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-sky-600 to-blue-700 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">PT TPS Surabaya</span>
+              <i class="fa-solid fa-truck-ramp-box text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">Web Application / IoT</p>
+              <h3 class="text-xl font-bold">Monitoring Operator RTG</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Merancang aplikasi web pemantauan aktivitas dan kinerja operasional operator Rubber Tyred Gantry (RTG) crane secara terpusat di lingkungan PT. Terminal Petikemas Surabaya.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-semibold">Web Dashboard</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">RTG Crane</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">Real-time Monitor</span>
+              </div>
+              <button onclick="openProjectModal('Monitoring Operator RTG', 'PT. Terminal Petikemas Surabaya', 'Aplikasi web yang dibangun untuk memantau performa, produktivitas, serta log pergerakan operator RTG Crane di dermaga dan lapangan penumpukan petikemas secara terpusat dan terukur.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: YOLOv8 Computer Vision (PT TPS) -->
+        <div class="project-card tps rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-indigo-600 to-purple-700 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">Computer Vision &amp; K3</span>
+              <i class="fa-solid fa-hard-hat text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">YOLOv8 + Python</p>
+              <h3 class="text-xl font-bold">Deteksi APD Otomatis Terminal</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Integrasi model Computer Vision berbasis YOLOv8 ke dalam platform web guna mendeteksi kepatuhan penggunaan Alat Pelindung Diri (helm, rompi, sepatu safety) para pekerja terminal.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[10px] font-semibold">YOLOv8</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-semibold">Safety AI</span>
+                <span class="px-2 py-0.5 rounded bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300 text-[10px] font-semibold">K3 Pelabuhan</span>
+              </div>
+              <button onclick="openProjectModal('Deteksi APD Otomatis Terminal', 'Computer Vision & K3', 'Sistem cerdas berbasis visi komputer untuk mendeteksi secara instan apakah personil lapangan mengenakan APD lengkap sebelum memasuki wilayah operasional berbahaya di PT Terminal Petikemas Surabaya.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Matrix Compliance System (Global Kopelindo Synergy) -->
+        <div class="project-card web rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-emerald-600 to-teal-700 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">Full Stack Web</span>
+              <i class="fa-solid fa-list-check text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">Laravel / Node.js</p>
+              <h3 class="text-xl font-bold">Website Matrix Compliance</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Membangun sistem web matrix compliance klien untuk mempermudah pemetaan, pelacakan, dan evaluasi kepatuhan standar operasional korporat dengan database terstruktur.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">Compliance</span>
+                <span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-[10px] font-semibold">Database Schema</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-semibold">Responsive UI</span>
+              </div>
+              <button onclick="openProjectModal('Website Matrix Compliance', 'Full Stack Web', 'Sistem pemetaan matriks kepatuhan operasional untuk memonitor audit dan checklist regulasi perusahaan secara efisien dan terdokumentasi rapi.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Perancangan SOP Terminal Teluk Lamong -->
+        <div class="project-card sop rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-amber-600 to-orange-700 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">SOP &amp; Process</span>
+              <i class="fa-solid fa-sitemap text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">BPMN / Draw.io XML</p>
+              <h3 class="text-xl font-bold">SOP Terminal Teluk Lamong</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Terlibat aktif dalam penyusunan dan perancangan SOP operasional di PT Terminal Teluk Lamong (Pengelolaan Cuti, Kinerja, Disiplin, &amp; Tata Kelola Arsip) dengan matriks RASCI.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">PT TTL</span>
+                <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[10px] font-semibold">RASCI Matrix</span>
+                <span class="px-2 py-0.5 rounded bg-yellow-100 dark:bg-yellow-950 text-yellow-700 dark:text-yellow-300 text-[10px] font-semibold">ISO 19001</span>
+              </div>
+              <button onclick="openProjectModal('SOP Operasional PT Terminal Teluk Lamong', 'SOP & Process', 'Penyusunan standar operasional terstandarisasi yang mengintegrasikan alur swimlane, dokumen pendukung, aplikasi internal (SAP, ESS, PEO), dan audit ISO 19001.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: Company Profile Digitalization -->
+        <div class="project-card web rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-cyan-600 to-blue-800 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">Web Digitalization</span>
+              <i class="fa-solid fa-globe text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">HTML / Tailwind / JS</p>
+              <h3 class="text-xl font-bold">Company Profile Web Kopelindo</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Mengembangkan serta melakukan digitalisasi website profil korporasi Global Kopelindo Synergy guna meningkatkan kehadiran digital dan aksesibilitas mitra bisnis.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-semibold">Corporate Web</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">SEO Friendly</span>
+              </div>
+              <button onclick="openProjectModal('Company Profile Web Kopelindo', 'Web Digitalization', 'Modernisasi antarmuka web profil korporat dengan layout elegan, portofolio interaktif, dan informasi layanan bisnis yang cepat diakses.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: IoT & Smart Automation -->
+        <div class="project-card tps rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 card-hover flex flex-col shadow-sm">
+          <div class="h-48 bg-gradient-to-tr from-slate-700 to-slate-900 p-6 flex flex-col justify-between text-white relative">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-wide">IoT Hardware</span>
+              <i class="fa-solid fa-microchip text-2xl opacity-80"></i>
+            </div>
+            <div>
+              <p class="text-xs opacity-75 font-mono">ESP32 / Arduino / C++</p>
+              <h3 class="text-xl font-bold">Smart Sensor &amp; IoT Automation</h3>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Integrasi mikrokontroler ESP32/Arduino dengan berbagai sensor lingkungan dan telemetri data nirkabel menggunakan Firebase Realtime Database.
+            </p>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-semibold">ESP32</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">Firebase</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">Automation</span>
+              </div>
+              <button onclick="openProjectModal('Smart Sensor & IoT Automation', 'IoT Hardware', 'Proyek perancangan alat kendali dan pemantauan sensor cerdas berbasis mikrokontroler dengan pengiriman data telemetri ke cloud secara real-time.')" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-eye"></i>
+                <span>Detail Proyek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD CV BANNER / SECTION ================= -->
+  <section class="py-16 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+      <i class="fa-solid fa-file-pdf"></i>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Unduh Curriculum Vitae (CV) Resmi</h2>
+      <p class="text-base sm:text-lg text-sky-100 max-w-2xl mx-auto">
+        Dapatkan berkas Curriculum Vitae resmi <strong>Rizal Zidan Syahjaya</strong> (format PDF) yang memuat riwayat pendidikan, pengalaman kerja di PT Terminal Petikemas Surabaya, Global Kopelindo Synergy, serta sertifikasi teknis.
+      </p>
+      <div class="pt-2">
+        <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="px-8 py-4 rounded-2xl bg-white text-sky-700 hover:bg-sky-50 font-bold shadow-xl shadow-blue-900/40 text-base transition transform hover:-translate-y-1 inline-flex items-center space-x-3">
+          <i class="fa-solid fa-file-arrow-down text-xl text-sky-600"></i>
+          <span>Download CV_Rizal_Zidan_Syahjaya.pdf</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Kontak Person</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Mari Terhubung &amp; Berkolaborasi</p>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Silakan hubungi saya secara langsung untuk peluang kerja sama, rekrutmen profesional, maupun konsultasi proyek teknologi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Direct Contact Info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-6">
+            <h3 class="text-xl font-bold">Informasi Kontak Langsung</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+              Saya siap dihubungi kapan saja melalui pesan WhatsApp atau surat elektronik untuk diskusi lebih lanjut.
+            </p>
+
+            <div class="space-y-4">
+              <!-- WhatsApp Asli -->
+              <a href="https://wa.me/6283835380686" target="_blank" class="flex items-center space-x-4 p-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-800 transition group shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400 font-medium">WhatsApp Direct</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-200">+62 838-3538-0686</p>
+                </div>
+              </a>
+
+              <!-- Email Asli -->
+              <a href="mailto:rizalzidan36@gmail.com" class="flex items-center space-x-4 p-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-sky-950/40 border border-slate-200 dark:border-slate-800 transition group shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400 font-medium">Email Pribadi &amp; Karir</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-200">rizalzidan36@gmail.com</p>
+                </div>
+              </a>
+
+              <!-- Lokasi Asli -->
+              <div class="flex items-center space-x-4 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400 font-medium">Domisili</p>
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Surabaya, Jawa Timur, Indonesia</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-6 shadow-sm">
+            <h3 class="text-xl font-bold">Kirimkan Pesan Anda</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Nama Lengkap *</label>
+                <input type="text" id="contactName" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Alamat Email *</label>
+                <input type="email" id="contactEmail" required placeholder="email@contoh.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Subjek / Perihal *</label>
+              <input type="text" id="contactSubject" required placeholder="Tawaran Kerja Sama / Peluang Proyek" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Pesan Anda *</label>
+              <textarea id="contactMessage" required rows="4" placeholder="Tuliskan detail pesan Anda di sini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Kirim Pesan</span>
+            </button>
+            <p id="formStatus" class="text-xs text-center font-medium hidden"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-8 bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-2">
+        <span class="font-bold text-slate-700 dark:text-slate-300">Rizal Zidan Syahjaya</span>
+        <span>&copy; 2026. All rights reserved.</span>
+      </div>
+      <div class="flex space-x-6">
+        <a href="#home" class="hover:text-sky-500 transition">Beranda</a>
+        <a href="#experience" class="hover:text-sky-500 transition">Pengalaman</a>
+        <a href="#projects" class="hover:text-sky-500 transition">Gallery Project</a>
+        <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="hover:text-sky-500 font-semibold transition">Download CV</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
+      <div class="flex items-center justify-between">
+        <span id="modalCategory" class="px-2.5 py-1 rounded bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-300 text-xs font-semibold">Category</span>
+        <button onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-xl">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div>
+        <h3 id="modalTitle" class="text-xl font-bold">Judul Proyek</h3>
+        <p id="modalDesc" class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">Deskripsi lengkap proyek.</p>
+      </div>
+      <div class="pt-2 flex justify-end space-x-3">
+        <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-slate-700 transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Gallery Filter
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-sky-500', 'text-white');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      });
+
+      event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      event.target.classList.add('bg-sky-500', 'text-white');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.classList.contains(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Project Modal
+    function openProjectModal(title, category, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalCategory').textContent = category;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    // Contact Form Submit
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const subject = document.getElementById('contactSubject').value;
+      const message = document.getElementById('contactMessage').value;
+      const statusEl = document.getElementById('formStatus');
+
+      statusEl.textContent = 'Terima kasih, ' + name + '! Pesan Anda telah terkirim.';
+      statusEl.className = 'text-xs text-center font-medium text-emerald-500 block';
+
+      // Reset form
+      document.getElementById('contactForm').reset();
+
+      // Open WhatsApp as an option to send direct message
+      const confirmWA = confirm('Pesan berhasil dicatat! Ingin langsung meneruskan pesan ini ke WhatsApp resmi Rizal Zidan Syahjaya (+62 838-3538-0686)?');
+      if (confirmWA) {
+        const waText = encodeURIComponent('Halo Rizal Zidan Syahjaya,\n\nSaya ' + name + ' (' + email + ').\nSubjek: ' + subject + '\n\nPesan: ' + message);
+        window.open('https://wa.me/6283835380686?text=' + waText, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
