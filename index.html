@@ -67,12 +67,13 @@
         </a>
 
         <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+        <div class="hidden md:flex items-center space-x-6 font-medium text-sm">
           <a href="#home" class="hover:text-sky-500 transition-colors">Beranda</a>
           <a href="#about" class="hover:text-sky-500 transition-colors">Tentang</a>
           <a href="#experience" class="hover:text-sky-500 transition-colors">Pengalaman</a>
           <a href="#skills" class="hover:text-sky-500 transition-colors">Keahlian</a>
           <a href="#projects" class="hover:text-sky-500 transition-colors">Gallery Project</a>
+          <a href="#organization" class="hover:text-sky-500 transition-colors">Organisasi</a>
           <a href="#contact" class="hover:text-sky-500 transition-colors">Kontak</a>
         </div>
 
@@ -110,6 +111,7 @@
       <a href="#experience" class="block py-2 text-sm font-medium hover:text-sky-500">Pengalaman</a>
       <a href="#skills" class="block py-2 text-sm font-medium hover:text-sky-500">Keahlian</a>
       <a href="#projects" class="block py-2 text-sm font-medium hover:text-sky-500">Gallery Project</a>
+      <a href="#organization" class="block py-2 text-sm font-medium hover:text-sky-500">Gallery Organisasi</a>
       <a href="#contact" class="block py-2 text-sm font-medium hover:text-sky-500">Kontak</a>
       <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="w-full flex items-center justify-center space-x-2 py-2.5 rounded-lg bg-sky-500 text-white font-medium text-sm">
         <i class="fa-solid fa-file-arrow-down"></i>
@@ -170,24 +172,28 @@
           </div>
         </div>
 
-        <!-- Right Visual Card -->
+        <!-- Right Visual Card (Photo Profil) -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-72 h-80 sm:w-88 sm:h-96">
+          <div class="relative w-76 sm:w-88">
             <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-sky-400 to-indigo-600 blur-2xl opacity-40 animate-pulse"></div>
-            <div class="relative w-full h-full rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-2xl">
+            <div class="relative w-full rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between gap-5 shadow-2xl">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
                   <div class="w-3 h-3 rounded-full bg-rose-500"></div>
                   <div class="w-3 h-3 rounded-full bg-amber-500"></div>
                   <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
                 </div>
-                <span class="text-xs font-mono text-slate-400">curriculum-vitae.pdf</span>
+                <span class="text-xs font-mono text-slate-400">rizal-profile.jpg</span>
               </div>
 
-              <!-- Profile Avatar -->
-              <div class="my-auto text-center space-y-3">
-                <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white text-4xl shadow-lg shadow-sky-500/30">
-                  <i class="fa-solid fa-user-graduate"></i>
+              <!-- Photo Profil Frame -->
+              <div class="text-center space-y-3">
+                <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl overflow-hidden border-4 border-sky-100 dark:border-slate-800 shadow-lg shadow-sky-500/20 bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center">
+                  <img src="assets/profile.jpg" alt="Foto Profil Rizal Zidan Syahjaya" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('profileFallback').classList.remove('hidden');">
+                  <div id="profileFallback" class="hidden flex flex-col items-center justify-center text-white p-3">
+                    <i class="fa-solid fa-user-tie text-5xl mb-1.5"></i>
+                    <span class="text-[11px] font-bold tracking-widest opacity-90">RZS</span>
+                  </div>
                 </div>
                 <div>
                   <h3 class="font-bold text-lg text-slate-800 dark:text-white">Rizal Zidan Syahjaya</h3>
@@ -198,13 +204,13 @@
 
               <!-- Badges -->
               <div class="grid grid-cols-2 gap-2 text-center text-xs">
-                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
                   <p class="font-bold text-sky-500 text-sm">3.66 / 4.00</p>
                   <p class="text-slate-500 text-[10px]">Indeks Prestasi Kumulatif</p>
                 </div>
-                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                  <p class="font-bold text-emerald-500 text-sm">3 Pengalaman</p>
-                  <p class="text-slate-500 text-[10px]">Kerja &amp; Magang Industri</p>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <p class="font-bold text-emerald-500 text-sm">3 Kerja &amp; 4 Org</p>
+                  <p class="text-slate-500 text-[10px]">Industri &amp; Organisasi</p>
                 </div>
               </div>
             </div>
@@ -630,6 +636,183 @@
     </div>
   </section>
 
+  <!-- ================= GALLERY ORGANISASI EXPERIENCE SECTION ================= -->
+  <section id="organization" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div class="space-y-3">
+          <h2 class="text-xs uppercase font-bold tracking-wider text-sky-500">Gallery Organisasi Experience</h2>
+          <p class="text-3xl sm:text-4xl font-extrabold tracking-tight">Kepemimpinan &amp; Pengalaman Kampus</p>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl">
+            Rekam jejak kepengurusan himpunan mahasiswa dan kepanitiaan skala kampus di Telkom University Surabaya.
+          </p>
+        </div>
+
+        <!-- Filter Buttons Organisasi -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="orgFilterContainer">
+          <button onclick="filterOrg('all', this)" class="org-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-white shadow-sm transition">Semua</button>
+          <button onclick="filterOrg('himpunan', this)" class="org-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Kepengurusan Himpunan</button>
+          <button onclick="filterOrg('kepanitiaan', this)" class="org-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Kepanitiaan Acara</button>
+        </div>
+      </div>
+
+      <!-- Organization Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="orgGrid">
+
+        <!-- Org 1: Kadep HUMAS -->
+        <div class="org-card himpunan rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 card-hover flex flex-col shadow-sm">
+          <div class="h-56 relative overflow-hidden bg-gradient-to-tr from-sky-600 to-indigo-700">
+            <img src="assets/org-humas.jpg" alt="Dokumentasi Kadep HUMAS" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold">Kepengurusan Himpunan</span>
+                <i class="fa-solid fa-bullhorn text-2xl opacity-80"></i>
+              </div>
+              <div>
+                <p class="text-xs opacity-80 font-mono">Telkom University Surabaya</p>
+                <h3 class="text-xl font-bold">Kepala Departemen HUMAS</h3>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-900/60 backdrop-blur-md text-white text-[11px] font-semibold">Himpunan Mahasiswa</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Kadep HUMAS (Hubungan Masyarakat)</h3>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Memimpin tim lintas divisi dan mengambil keputusan strategis, membangun sinergi antardivisi dalam himpunan, serta mewakili komunikasi internal dan eksternal dengan mitra.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-[10px] font-semibold">Kepemimpinan</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-semibold">Sinergi Antardivisi</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">Public Relations</span>
+              </div>
+              <button onclick="openProjectModal('Kadep HUMAS Himpunan Mahasiswa', 'Kepengurusan Himpunan', 'Memimpin departemen Hubungan Masyarakat (HUMAS) di himpunan mahasiswa Telkom University Surabaya, mengoordinasikan komunikasi mitra eksternal, presentasi antar-divisi, serta memperkuat sinergi program kerja organisasi.', 'assets/org-humas.jpg')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-sky-500 hover:text-white hover:border-sky-500 font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-images"></i>
+                <span>Lihat Detail &amp; Foto Dokumentasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Org 2: Waka Kunjungan Industri -->
+        <div class="org-card himpunan rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 card-hover flex flex-col shadow-sm">
+          <div class="h-56 relative overflow-hidden bg-gradient-to-tr from-emerald-600 to-teal-700">
+            <img src="assets/org-kunjungan.jpg" alt="Dokumentasi Waka Kunjungan Industri" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold">Program Kerja Himpunan</span>
+                <i class="fa-solid fa-building-user text-2xl opacity-80"></i>
+              </div>
+              <div>
+                <p class="text-xs opacity-80 font-mono">Telkom University Surabaya</p>
+                <h3 class="text-xl font-bold">Waka Kunjungan Industri</h3>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-900/60 backdrop-blur-md text-white text-[11px] font-semibold">Program Kerja</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-slate-800 dark:text-white">Waka Kunjungan Industri</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Mewakili tim dalam penyampaian proposal ke mitra industri eksternal, melakukan presentasi koordinasi antar-divisi, serta menyusun strategi pelaksanaan program kerja kunjungan industri.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">Proposal Mitra</span>
+                <span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-[10px] font-semibold">Presentasi &amp; Negosiasi</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-semibold">Manajemen Acara</span>
+              </div>
+              <button onclick="openProjectModal('Waka Kunjungan Industri', 'Program Kerja Himpunan', 'Bertindak sebagai Wakil Ketua pelaksana Kunjungan Industri, memimpin komunikasi dan pemaparan proposal kepada mitra perusahaan eksternal serta memastikan kesiapan teknis kegiatan.', 'assets/org-kunjungan.jpg')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-sky-500 hover:text-white hover:border-sky-500 font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-images"></i>
+                <span>Lihat Detail &amp; Foto Dokumentasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Org 3: Anggota Acara ITERATION -->
+        <div class="org-card kepanitiaan rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 card-hover flex flex-col shadow-sm">
+          <div class="h-56 relative overflow-hidden bg-gradient-to-tr from-violet-600 to-purple-700">
+            <img src="assets/org-iteration.jpg" alt="Dokumentasi Acara ITERATION" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold">Kepanitiaan Kampus</span>
+                <i class="fa-solid fa-people-group text-2xl opacity-80"></i>
+              </div>
+              <div>
+                <p class="text-xs opacity-80 font-mono">Event Teknologi Kampus</p>
+                <h3 class="text-xl font-bold">Panitia Acara ITERATION</h3>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-900/60 backdrop-blur-md text-white text-[11px] font-semibold">Kepanitiaan Acara</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-slate-800 dark:text-white">Anggota Acara ITERATION</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Bekerja sama dalam tim lintas fungsi untuk perencanaan alur acara, manajemen waktu secara efektif di tengah jadwal kuliah dan kepanitiaan paralel, serta eksekusi kegiatan skala kampus.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 text-[10px] font-semibold">Kolaborasi Tim</span>
+                <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[10px] font-semibold">Manajemen Waktu</span>
+                <span class="px-2 py-0.5 rounded bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300 text-[10px] font-semibold">Event Execution</span>
+              </div>
+              <button onclick="openProjectModal('Anggota Acara ITERATION', 'Kepanitiaan Acara', 'Berkontribusi dalam perencanaan rundown, koordinasi tim lintas divisi, dan kelancaran pelaksanaan acara ITERATION berskala kampus dengan tenggat waktu yang ketat.', 'assets/org-iteration.jpg')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-sky-500 hover:text-white hover:border-sky-500 font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-images"></i>
+                <span>Lihat Detail &amp; Foto Dokumentasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Org 4: Anggota Acara ITCUP -->
+        <div class="org-card kepanitiaan rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 card-hover flex flex-col shadow-sm">
+          <div class="h-56 relative overflow-hidden bg-gradient-to-tr from-amber-600 to-rose-600">
+            <img src="assets/org-itcup.jpg" alt="Dokumentasi Acara ITCUP" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md text-[11px] font-semibold">Kompetisi Kampus</span>
+                <i class="fa-solid fa-trophy text-2xl opacity-80"></i>
+              </div>
+              <div>
+                <p class="text-xs opacity-80 font-mono">Telkom University Surabaya</p>
+                <h3 class="text-xl font-bold">Panitia Acara ITCUP</h3>
+              </div>
+            </div>
+            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-900/60 backdrop-blur-md text-white text-[11px] font-semibold">Kepanitiaan Acara</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-slate-800 dark:text-white">Anggota Acara ITCUP</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Mengatasi kendala teknis dan koordinasi secara langsung selama pelaksanaan acara ITCUP, serta adaptif mengambil keputusan terhadap perubahan situasi mendadak di lapangan.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">Problem Solving</span>
+                <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[10px] font-semibold">Adaptif Lapangan</span>
+                <span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[10px] font-semibold">Koordinasi Teknis</span>
+              </div>
+              <button onclick="openProjectModal('Anggota Acara ITCUP', 'Kepanitiaan Acara', 'Menangani teknis pelaksanaan dan problem solving lapangan pada kegiatan ITCUP bersama tim lintas divisi, memastikan seluruh rangkaian kompetisi berjalan lancar.', 'assets/org-itcup.jpg')" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-sky-500 hover:text-white hover:border-sky-500 font-semibold text-xs transition flex items-center justify-center space-x-2">
+                <i class="fa-regular fa-images"></i>
+                <span>Lihat Detail &amp; Foto Dokumentasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ================= DOWNLOAD CV BANNER / SECTION ================= -->
   <section class="py-16 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 text-white relative overflow-hidden">
     <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
@@ -750,10 +933,11 @@
         <span class="font-bold text-slate-700 dark:text-slate-300">Rizal Zidan Syahjaya</span>
         <span>&copy; 2026. All rights reserved.</span>
       </div>
-      <div class="flex space-x-6">
+      <div class="flex flex-wrap justify-center gap-5">
         <a href="#home" class="hover:text-sky-500 transition">Beranda</a>
         <a href="#experience" class="hover:text-sky-500 transition">Pengalaman</a>
         <a href="#projects" class="hover:text-sky-500 transition">Gallery Project</a>
+        <a href="#organization" class="hover:text-sky-500 transition">Organisasi</a>
         <a href="CV_Rizal_Zidan_Syahjaya.pdf" download="CV_Rizal_Zidan_Syahjaya.pdf" class="hover:text-sky-500 font-semibold transition">Download CV</a>
       </div>
     </div>
@@ -767,6 +951,9 @@
         <button onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-xl">
           <i class="fa-solid fa-xmark"></i>
         </button>
+      </div>
+      <div id="modalImageWrap" class="hidden rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 max-h-64 bg-slate-100 dark:bg-slate-800">
+        <img id="modalImage" src="" alt="Dokumentasi" class="w-full h-56 object-cover">
       </div>
       <div>
         <h3 id="modalTitle" class="text-xl font-bold">Judul Proyek</h3>
@@ -822,11 +1009,47 @@
       });
     }
 
-    // Project Modal
-    function openProjectModal(title, category, desc) {
+    // Gallery Organisasi Filter
+    function filterOrg(category, clickedBtn) {
+      const cards = document.querySelectorAll('.org-card');
+      const buttons = document.querySelectorAll('.org-filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-sky-500', 'text-white');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      });
+
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        clickedBtn.classList.add('bg-sky-500', 'text-white');
+      }
+
+      cards.forEach(card => {
+        if (category === 'all' || card.classList.contains(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Project & Organization Modal
+    function openProjectModal(title, category, desc, imgSrc) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalCategory').textContent = category;
       document.getElementById('modalDesc').textContent = desc;
+
+      const imgWrap = document.getElementById('modalImageWrap');
+      const imgEl = document.getElementById('modalImage');
+      if (imgSrc) {
+        imgEl.src = imgSrc;
+        imgEl.onload = () => imgWrap.classList.remove('hidden');
+        imgEl.onerror = () => imgWrap.classList.add('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+        imgEl.src = '';
+      }
+
       document.getElementById('projectModal').classList.remove('hidden');
     }
     function closeProjectModal() {
